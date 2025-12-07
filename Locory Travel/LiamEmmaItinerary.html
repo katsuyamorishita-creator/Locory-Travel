@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liam & Emma's Japan Itinerary | Japan Specialist</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* --- THEME: Japan Specialist (Cream, Red, Dark Grey) --- */
+        :root {
+            --color-bg: #fdfcf8;
+            --color-bg-alt: #f4f1ea;
+            --color-text: #2d3436;
+            --color-text-light: #636e72;
+            --color-accent: #bf2a2a; /* Lacquer Red */
+            --color-accent-dim: #fce8e8;
+            --color-dark: #1a1a1a;
+            --color-white: #ffffff;
+            --font-serif: 'Noto Serif JP', serif;
+            --font-sans: 'Inter', sans-serif;
+            --radius: 4px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            font-size: 16px;
+            padding-bottom: 120px;
+            scroll-behavior: smooth;
+            padding-top: var(--navbar-height); /* Prevent content from hiding behind fixed nav */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--color-dark);
+            line-height: 1.2;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* --- Navigation --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--navbar-height);
+            background-color: rgba(253, 252, 248, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center; 
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            width: 100%;
+            height: 100%; /* Ensure container fills height */
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        /* --- LOGO SIZE ADJUSTMENT --- */
+        .logo img {
+            max-height: 100px; /* Increased from 60px */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-links a:not(.btn):hover {
+            color: var(--color-accent);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s;
+            z-index: 999;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .mobile-menu.active { right: 0; }
+
+        .mobile-link {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            font-family: var(--font-serif);
+        }
+        /* Removes underlines from all links */
+        a {
+            text-decoration: none;
+            color: inherit; /* Keeps the text color you set, instead of blue */
+        }
+                /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 2px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: #a02323;
+        }
+
+        .btn-outline {
+            border-color: var(--color-white);
+            color: var(--color-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-white);
+            color: var(--color-dark);
+        }
+
+        .text-link {
+            color: var(--color-accent);
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+        }
+
+        .text-link:hover {
+            border-color: var(--color-accent);
+        }
+
+        /* --- IMMERSIVE HERO HEADER --- */
+        header {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end; /* Text at bottom */
+            justify-content: center;
+            padding-bottom: 60px;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.6));
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .header-tag {
+            background: var(--color-accent);
+            color: var(--color-white);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--color-white);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        /* --- PROFILE BAR (Floating overlap) --- */
+        .profile-bar {
+            background: var(--color-white);
+            border-radius: var(--radius);
+            padding: 25px 40px;
+            box-shadow: var(--shadow);
+            margin-top: -40px; /* Pull up into header */
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .profile-stat {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stat-icon {
+            background: var(--color-bg-alt);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+        }
+
+        .stat-text span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-light);
+            font-weight: 600;
+        }
+        
+        .stat-text strong {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--color-dark);
+        }
+
+        /* --- VISUAL HIGHLIGHTS GRID (New Section) --- */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .highlight-item {
+            position: relative;
+            height: 150px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .highlight-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .highlight-item:hover img { transform: scale(1.05); }
+
+        .highlight-label {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* --- SECTION TITLES --- */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--color-dark);
+        }
+        .section-title::before {
+            content: ''; width: 4px; height: 24px; background: var(--color-accent); 
+        }
+
+        /* --- ENHANCED TIMELINE --- */
+        .timeline-container {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 60px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .day-block {
+            position: relative;
+            margin-bottom: 60px;
+            z-index: 1;
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            background: var(--color-bg);
+            padding-right: 15px;
+            display: inline-flex;
+        }
+
+        .day-marker {
+            width: 40px;
+            height: 40px;
+            background: var(--color-dark);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: translateX(-50%);
+            margin-left: -9px;
+        }
+        
+        .day-header h3 { font-size: 1.4rem; margin: 0; }
+        .day-header span {
+            font-family: var(--font-sans);
+            font-weight: 400;
+            color: var(--color-text-light);
+            font-size: 1rem;
+            margin-left: 10px;
+        }
+
+        .event-list { padding-left: 35px; }
+
+        .event-item {
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .event-time {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            text-align: right;
+            font-weight: 600;
+            padding-top: 5px;
+        }
+
+        /* VISUAL EVENT CARD */
+        .event-content {
+            background: var(--color-white);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+            overflow: hidden; /* For image */
+            transition: var(--transition);
+        }
+
+        .event-content:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .event-image {
+            height: 140px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .event-details { padding: 20px; }
+
+        .event-content h4 {
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+            color: var(--color-dark);
+        }
+
+        .event-content p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        .tags-row { margin-top: 12px; }
+
+        .mini-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--color-accent);
+            background: var(--color-accent-dim);
+            padding: 3px 10px;
+            border-radius: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- CARDS & GRID --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .booking-card {
+            background: var(--color-white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            height: 100%; 
+            position: relative;
+        }
+
+        .booking-card:hover { transform: translateY(-5px); }
+
+        .card-tag {
+            position: absolute;
+            top: 0; right: 0;
+            background: var(--color-bg-alt);
+            color: var(--color-text-light);
+            padding: 6px 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom-left-radius: var(--radius);
+        }
+        
+        .card-tag.cheap { background: #e8f5e9; color: #2e7d32; }
+        .card-tag.sakura { background: var(--color-accent-dim); color: var(--color-accent); }
+        .card-tag.work { background: var(--color-dark); color: var(--color-white); }
+
+        .booking-card h4 { font-size: 1.1rem; margin-bottom: 15px; margin-top: 10px; }
+
+        .booking-info { flex-grow: 1; margin-bottom: 20px; }
+
+        .booking-label { 
+            font-size: 0.75rem; color: var(--color-text-light); 
+            text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; display: block;
+        }
+        .booking-value { 
+            font-weight: 500; font-size: 1rem; color: var(--color-dark); display: block;
+        }
+
+        .booking-btn {
+            background: var(--color-accent);
+            color: var(--color-white);
+            text-align: center;
+            padding: 12px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            width: 100%; display: block;
+        }
+        .booking-btn:hover { background: #a02323; }
+
+        /* --- ACTION BAR --- */
+        .action-bar {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background: var(--color-white);
+            border-top: 1px solid #eee;
+            padding: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .action-container {
+            max-width: 1000px; width: 100%;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
+        }
+
+        .action-text {
+            font-family: var(--font-serif); font-size: 1.1rem; color: var(--color-dark);
+        }
+        
+        .action-btn {
+            background: var(--color-dark); color: var(--color-white);
+            padding: 12px 30px; text-decoration: none; font-weight: 500;
+            border-radius: 2px; transition: var(--transition);
+        }
+        .action-btn:hover { background: var(--color-accent); }
+
+        /* --- ANIMATION --- */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .card-grid { grid-template-columns: repeat(2, 1fr); }
+            .event-item { grid-template-columns: 60px 1fr; }
+        }
+        @media (max-width: 600px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .profile-bar { flex-direction: column; align-items: flex-start; gap: 15px; margin-top: -20px; }
+            header h1 { font-size: 2.2rem; }
+            .event-item { grid-template-columns: 1fr; gap: 5px; }
+            .event-time { text-align: left; margin-bottom: 5px; color: var(--color-accent); }
+            .action-container { flex-direction: column; gap: 15px; text-align: center; }
+            .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Locorynonbackground.png" alt="Locory Logo">
+            </a>
+            
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Itineraries</a>
+                <a href="#workflow">Process</a>
+                <a href="ZOZOtshirt2.html"class="btn btn-primary">Build An Itinerary</a>
+                <a href="#contact" class="btn btn-primary">Partner With Us</a>
+            </div>
+            
+            <div class="hamburger">
+                <i data-feather="menu"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu">
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#portfolio" class="mobile-link">Itineraries</a>
+        <a href="#workflow" class="mobile-link">Process</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <header>
+        <div class="header-overlay"></div>
+        <div class="header-content fade-in">
+            <span class="header-tag">Custom Itinerary</span>
+            <h1>Liam & Emma's Japan Trip</h1>
+            <p>Sakura, Onsen & Culinary Delights • April 2025</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="profile-bar fade-in">
+            <div class="profile-stat">
+                <div class="stat-icon"><i data-feather="users"></i></div>
+                <div class="stat-text">
+                    <span>Travelers</span>
+                    <strong>Couple</strong>
+                </div>
+            </div>
+            <div class="profile-stat">
+                <div class="stat-icon"><i data-feather="calendar"></i></div>
+                <div class="stat-text">
+                    <span>Dates</span>
+                    <strong>Apr 01 – 07</strong>
+                </div>
+            </div>
+            <div class="profile-stat">
+                <div class="stat-icon"><i data-feather="map-pin"></i></div>
+                <div class="stat-text">
+                    <span>Cities</span>
+                    <strong>Tokyo & Kyoto</strong>
+                </div>
+            </div>
+            <div class="profile-stat">
+                <div class="stat-icon"><i data-feather="dollar-sign"></i></div>
+                <div class="stat-text">
+                    <span>Budget</span>
+                    <strong>~$3.5k</strong>
+                </div>
+            </div>
+        </div>
+
+        <section class="fade-in">
+            <h2 class="section-title">Trip Highlights</h2>
+            <div class="highlights-grid">
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sakura">
+                    <div class="highlight-label">Sakura Season</div>
+                </div>
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tokyo Architecture">
+                    <div class="highlight-label">Tokyo Skyline</div>
+                </div>
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kyoto">
+                    <div class="highlight-label">Old Kyoto</div>
+                </div>
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1596489345098-b864a74872c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ryokan">
+                    <div class="highlight-label">Ryokan Stay</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="section-title">Daily Itinerary</h2>
+            
+            <div class="timeline-container">
+                
+                <div class="day-block">
+                    <div class="day-header">
+                        <div class="day-marker" style="background: var(--color-accent);">0</div>
+                        <h3 style="color: var(--color-accent);">Apr 1 <span>Departure</span></h3>
+                    </div>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-time">21:30</div>
+                            <div class="event-content">
+                                <div class="event-details">
+                                    <h4>Depart Sydney ✈️</h4>
+                                    <p>Overnight flight direct to Japan. Rest up!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-block">
+                    <div class="day-header">
+                        <div class="day-marker" style="background: var(--color-accent);">1</div>
+                        <h3 style="color: var(--color-accent);">Apr 2 <span>Tokyo Arrival</span></h3>
+                    </div>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-time">10:00 AM</div>
+                            <div class="event-content">
+                                <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="event-image" alt="Asakusa">
+                                <div class="event-details">
+                                    <h4>Asakusa Senso-ji Temple</h4>
+                                    <p>Walk under the giant Kaminarimon lantern and explore Nakamise street.</p>
+                                    <div class="tags-row"><span class="mini-tag">Must See</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-time">17:00 PM</div>
+                            <div class="event-content">
+                                <img src="https://images.unsplash.com/photo-1542931287-023b922fa89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="event-image" alt="Tokyo">
+                                <div class="event-details">
+                                    <h4>Ueno Park Cherry Blossoms</h4>
+                                    <p>Evening stroll under thousands of lanterns and blooming sakura.</p>
+                                    <div class="tags-row"><span class="mini-tag">Sakura</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-block">
+                    <div class="day-header">
+                        <div class="day-marker" style="background: var(--color-accent);">2</div>
+                        <h3 style="color: var(--color-accent);">Apr 3 <span>Modern Tokyo</span></h3>
+                    </div>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-time">09:00 AM</div>
+                            <div class="event-content">
+                                <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="event-image" alt="Art">
+                                <div class="event-details">
+                                    <h4>teamLab Planets</h4>
+                                    <p>Walk barefoot through water and crystal lights.</p>
+                                    <div class="tags-row"><span class="mini-tag">Pre-Book</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-time">16:30 PM</div>
+                            <div class="event-content">
+                                <div class="event-details">
+                                    <h4>Shibuya Crossing</h4>
+                                    <p>Experience the "Scramble" and see Hachiko statue.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-block">
+                    <div class="day-header">
+                        <div class="day-marker" style="background: var(--color-accent);">3</div>
+                        <h3 style="color: var(--color-accent);">Apr 4 <span>To Kyoto</span></h3>
+                    </div>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-time">10:00 AM</div>
+                            <div class="event-content">
+                                <div class="event-details">
+                                    <h4>Shinkansen (Bullet Train) 🚅</h4>
+                                    <p>Views of Mt. Fuji (sit on the right side).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-time">14:00 PM</div>
+                            <div class="event-content">
+                                <img src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="event-image" alt="Torii Gates">
+                                <div class="event-details">
+                                    <h4>Fushimi Inari Shrine</h4>
+                                    <p>Hike through the famous thousand red Torii gates.</p>
+                                    <div class="tags-row"><span class="mini-tag">Iconic</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-block">
+                    <div class="day-header">
+                        <div class="day-marker" style="background: var(--color-accent);">4</div>
+                        <h3 style="color: var(--color-accent);">Apr 5 <span>Ryokan Experience</span></h3>
+                    </div>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-time">10:00 AM</div>
+                            <div class="event-content">
+                                <img src="https://images.unsplash.com/photo-1624253321171-1be53e12f5f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="event-image" alt="Bamboo">
+                                <div class="event-details">
+                                    <h4>Arashiyama Bamboo Grove</h4>
+                                    <p>Morning walk through the towering bamboo forest.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-time">15:00 PM</div>
+                            <div class="event-content" style="border-left: 4px solid var(--color-accent);">
+                                <img src="https://images.unsplash.com/photo-1606297314545-2e5b7cd0144c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="event-image" alt="Onsen">
+                                <div class="event-details">
+                                    <h4>Ryokan Check-in & Kaiseki</h4>
+                                    <p>Relax in the hot spring followed by a traditional multi-course dinner.</p>
+                                    <div class="tags-row"><span class="mini-tag">Highlight</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="section-title">Book Flights</h2>
+            
+            <h3 style="margin-bottom: 20px;">Inbound: SYD → TOKYO (Apr 1)</h3>
+            <div class="card-grid">
+                <div class="booking-card">
+                    <span class="card-tag work">Recommended</span>
+                    <h4>Direct Overnight</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Airline</span>
+                        <span class="booking-value">Qantas / ANA</span>
+                        <span class="booking-label">Departure</span>
+                        <span class="booking-value">~21:30 (Apr 1)</span>
+                    </div>
+                    <a href="#" class="booking-btn">Check Price</a>
+                </div>
+                <div class="booking-card">
+                    <span class="card-tag cheap">Value Option</span>
+                    <h4>Direct / 1 Stop</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Airline</span>
+                        <span class="booking-value">JAL / Singapore</span>
+                        <span class="booking-label">Departure</span>
+                        <span class="booking-value">Varies</span>
+                    </div>
+                    <a href="#" class="booking-btn">Check Price</a>
+                </div>
+                <div class="booking-card">
+                    <span class="card-tag">Late Night</span>
+                    <h4>JAL Overnight</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Airline</span>
+                        <span class="booking-value">JAL</span>
+                        <span class="booking-label">Departure</span>
+                        <span class="booking-value">~21:00</span>
+                    </div>
+                    <a href="#" class="booking-btn">Check Price</a>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 20px; margin-top:40px;">Outbound: OSAKA (KIX) → SYD (Apr 6)</h3>
+            <div class="card-grid">
+                <div class="booking-card">
+                    <span class="card-tag cheap">Cost Saver</span>
+                    <h4>Stopover Shanghai</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Airline</span>
+                        <span class="booking-value">China Eastern</span>
+                        <span class="booking-label">Route</span>
+                        <span class="booking-value">KIX → PVG → SYD</span>
+                    </div>
+                    <a href="#" class="booking-btn">Check Price</a>
+                </div>
+                <div class="booking-card">
+                    <span class="card-tag">Comfort</span>
+                    <h4>Stopover HK/Taipei</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Airline</span>
+                        <span class="booking-value">Cathay / China Airlines</span>
+                        <span class="booking-label">Departs KIX</span>
+                        <span class="booking-value">Evening</span>
+                    </div>
+                    <a href="#" class="booking-btn">Check Price</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="section-title">Accommodation</h2>
+            
+            <h3 style="margin-bottom: 20px;">Tokyo (2 Nights)</h3>
+            <div class="card-grid">
+                <div class="booking-card">
+                    <h4>Shinjuku (Nightlife)</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Example</span>
+                        <span class="booking-value">Sunroute Plaza</span>
+                        <span class="booking-label">Note</span>
+                        <span class="booking-value">Great Airport Bus Access</span>
+                    </div>
+                    <a href="#" class="booking-btn">Book Now</a>
+                </div>
+                <div class="booking-card">
+                    <h4>Shibuya (Modern)</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Example</span>
+                        <span class="booking-value">Shibuya Stream</span>
+                        <span class="booking-label">Note</span>
+                        <span class="booking-value">Near Shibuya Sky</span>
+                    </div>
+                    <a href="#" class="booking-btn">Book Now</a>
+                </div>
+                <div class="booking-card">
+                    <h4>Budget Friendly</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Example</span>
+                        <span class="booking-value">Tokyu Stay</span>
+                        <span class="booking-label">Note</span>
+                        <span class="booking-value">In-room washing machine</span>
+                    </div>
+                    <a href="#" class="booking-btn">Book Now</a>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 20px; margin-top: 40px;">Kyoto (2 Nights)</h3>
+            <div class="card-grid">
+                <div class="booking-card">
+                    <h4>Night 1: Gion Hotel</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Example</span>
+                        <span class="booking-value">Rinn Gion</span>
+                        <span class="booking-label">Location</span>
+                        <span class="booking-value">Walk to shrines</span>
+                    </div>
+                    <a href="#" class="booking-btn">Book Now</a>
+                </div>
+                <div class="booking-card" style="border: 2px solid var(--color-accent);">
+                    <span class="card-tag sakura">Highlight</span>
+                    <h4>Night 2: Ryokan</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">Budget-Mid</span>
+                        <span class="booking-value">Gion Yoshi-ima</span>
+                        <span class="booking-label">Features</span>
+                        <span class="booking-value">Traditional Dinner + Bath</span>
+                    </div>
+                    <a href="#" class="booking-btn">Book Ryokan</a>
+                </div>
+                <div class="booking-card" style="border: 2px solid var(--color-accent);">
+                    <span class="card-tag sakura">Luxury</span>
+                    <h4>Night 2: Ryokan</h4>
+                    <div class="booking-info">
+                        <span class="booking-label">High End</span>
+                        <span class="booking-value">Arashiyama Benkei</span>
+                        <span class="booking-label">Location</span>
+                        <span class="booking-value">Bamboo Grove Views</span>
+                    </div>
+                    <a href="#" class="booking-btn">Book Ryokan</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="action-bar fade-in">
+        <div class="action-container">
+            <span class="action-text">Ready to make this trip a reality?</span>
+            <a href="#finish" class="action-btn">Confirm & Start Booking &rarr;</a>
+        </div>
+    </div>
+
+    <script>
+        // Fade In Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+
+        feather.replace();
+    </script>
+</body>
+</html>

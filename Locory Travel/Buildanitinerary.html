@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Japan Trip | Locory Japan</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        /* --- LOCOPY BRAND VARIABLES --- */
+        :root {
+            --color-bg: #fdfcf8;
+            --color-bg-alt: #f4f1ea;
+            --color-text: #2d3436;
+            --color-text-light: #636e72;
+            --color-accent: #bf2a2a;
+            --color-accent-dim: #fff0f0;
+            --color-dark: #1a1a1a;
+            --color-white: #ffffff;
+            --font-serif: 'Noto Serif JP', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            --border-radius: 2px;
+            --navbar-height: 100px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-top: var(--navbar-height);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed; top: 0; width: 100%; height: var(--navbar-height);
+            background-color: rgba(253, 252, 248, 0.98); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-container { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 1100px; }
+        .logo img { max-height: 80px; width: auto; object-fit: contain; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block; padding: 12px 30px; border-radius: var(--border-radius);
+            font-weight: 500; font-size: 0.95rem; letter-spacing: 0.5px; cursor: pointer;
+            border: 1px solid transparent; transition: var(--transition);
+        }
+        .btn-primary { background-color: var(--color-accent); color: var(--color-white); }
+        .btn-primary:hover { background-color: #a02323; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(191, 42, 42, 0.2); }
+        .btn-secondary { background-color: transparent; border: 1px solid #ddd; color: var(--color-text-light); }
+        .btn-secondary:hover { border-color: var(--color-text); color: var(--color-text); }
+
+        /* --- LAYOUT --- */
+        .form-wrapper {
+            flex: 1; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 40px 20px; width: 100%; max-width: 1100px; margin: 0 auto;
+        }
+
+        /* --- PROGRESS BAR --- */
+        .progress-container {
+            position: fixed; top: var(--navbar-height); left: 0; width: 100%; z-index: 90;
+            background: var(--color-bg); padding-bottom: 10px;
+        }
+        .progress-bar-bg { height: 4px; background: #e0e0e0; width: 100%; position: relative; }
+        .progress-bar-fill {
+            position: absolute; top: 0; left: 0; height: 100%; width: var(--progress, 0%);
+            background: var(--color-accent); transition: width 0.4s ease;
+        }
+        .progress-text {
+            text-align: right; font-size: 0.75rem; color: var(--color-text-light);
+            margin-top: 5px; padding-right: 20px; font-family: var(--font-sans); font-weight: 500;
+        }
+
+        /* --- STEPS --- */
+        .step { display: none; width: 100%; animation: fadeIn 0.6s ease-out; }
+        .step.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1, h2 { font-family: var(--font-serif); color: var(--color-dark); text-align: center; }
+        h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+        h2 { font-size: 1.8rem; margin-bottom: 0.5rem; line-height: 1.3; }
+        h3.region-header { 
+            width: 100%; grid-column: 1 / -1; margin-top: 30px; margin-bottom: 15px;
+            font-family: var(--font-serif); font-size: 1.4rem; border-bottom: 2px solid var(--color-bg-alt);
+            padding-bottom: 5px; color: var(--color-text); text-align: left;
+        }
+
+        p { color: var(--color-text-light); text-align: center; margin-bottom: 2rem; font-size: 1rem; }
+        .subtitle { margin-top: -5px; font-size: 0.95rem; font-style: italic; opacity: 0.8; }
+
+        /* --- INPUTS --- */
+        .input-text, .input-date, .input-textarea {
+            width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: var(--border-radius);
+            font-size: 1rem; font-family: var(--font-sans); background: var(--color-white);
+            transition: var(--transition); margin-top: 10px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .input-text:focus, .input-date:focus, .input-textarea:focus { outline: none; border-color: var(--color-accent); background: #fff; }
+        .input-textarea { height: 120px; resize: none; }
+
+        /* --- OPTIONS GRID --- */
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-card, .option-radio {
+            background: var(--color-white); border: 1px solid rgba(0,0,0,0.1); padding: 18px;
+            border-radius: var(--border-radius); cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            font-weight: 500; box-shadow: var(--shadow); color: var(--color-text); position: relative;
+        }
+        .option-list .option-radio { justify-content: flex-start; text-align: left; padding-left: 25px; }
+        .option-card input, .option-radio input { display: none; }
+        .option-card:hover, .option-radio:hover { transform: translateY(-2px); border-color: #ccc; }
+        .option-card:has(input:checked), .option-radio:has(input:checked) {
+            border-color: var(--color-accent); background-color: var(--color-accent-dim);
+            color: var(--color-accent); font-weight: 600;
+        }
+
+        /* --- IMAGE GRID --- */
+        .image-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px; width: 100%; margin-top: 15px;
+        }
+        .image-card {
+            position: relative; height: 180px; border-radius: var(--border-radius);
+            overflow: hidden; cursor: pointer; box-shadow: var(--shadow);
+            transition: var(--transition); border: 2px solid transparent;
+        }
+        .image-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .image-card::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); pointer-events: none;
+        }
+        .image-card span {
+            position: absolute; bottom: 15px; left: 15px; color: white;
+            font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; z-index: 2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.2;
+        }
+        .check-icon {
+            position: absolute; top: 10px; right: 10px; background: var(--color-accent);
+            color: white; border-radius: 50%; width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0); transition: var(--transition); z-index: 3;
+        }
+        .image-card input { display: none; }
+        .image-card:hover img { transform: scale(1.1); }
+        .image-card:has(input:checked) { border-color: var(--color-accent); }
+        .image-card:has(input:checked) .check-icon { opacity: 1; transform: scale(1); }
+
+        .highlight-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+        .highlight-card { height: 220px; }
+        .highlight-card span { font-size: 1.2rem; }
+
+        /* --- NAV BUTTONS --- */
+        .nav-buttons {
+            display: flex; justify-content: space-between; margin-top: 40px;
+            width: 100%; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .success-container { text-align: center; animation: fadeIn 0.8s; display: none; }
+        .success-content h1 { color: var(--color-accent); margin-bottom: 1.5rem; }
+
+        @media (max-width: 480px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .image-grid { grid-template-columns: 1fr 1fr; } 
+            h1 { font-size: 2.2rem; }
+            .form-wrapper { padding: 20px; }
+            .btn { width: 100%; display: block; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="Locorynonbackground.png" alt="Locory Logo">
+            </a>
+        </div>
+    </nav>
+
+    <div class="progress-container" id="progressContainer" style="display: none;">
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Step 1</div>
+    </div>
+
+    <main class="form-wrapper">
+        <form id="tripForm" style="width: 100%;">
+            <input type="hidden" name="contact_number">
+            <input type="hidden" name="selected_spots_summary" id="selected_spots_summary">
+
+            <div class="step active" data-step="0">
+                <div class="hero-content" style="text-align: center;">
+                    <span style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--color-accent); margin-bottom: 10px; display: block; font-weight: 600;">Custom Japan Travel Planning</span>
+                    <h1>Design Your Perfect <br>Japan Experience</h1>
+                    <p>Tell us about your dream trip, and we'll handle the logistics.</p>
+                    <div style="margin-top: 30px;">
+                        <button type="button" class="btn btn-primary" onclick="nextStep()">Start Planning</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" data-step="1">
+                <h2>About You</h2>
+                <p class="subtitle">Please tell us a little about yourself.</p>
+                <label style="display:block; margin-top:15px; font-weight:600;">Name</label>
+                <input type="text" name="user_name" class="input-text" placeholder="Your Full Name" required>
+                
+                <label style="display:block; margin-top:25px; font-weight:600;">Gender</label>
+                <div class="options-grid" style="margin-top:10px;">
+                    <label class="option-card"><input type="radio" name="gender" value="Female"> Female</label>
+                    <label class="option-card"><input type="radio" name="gender" value="Male"> Male</label>
+                    <label class="option-card"><input type="radio" name="gender" value="Non-binary"> Non-binary</label>
+                    <label class="option-card"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+                </div>
+                <label style="display:block; margin-top:25px; font-weight:600;">Age</label>
+                <input type="number" name="age" class="input-text" placeholder="e.g. 28" min="16" max="120" required>
+            </div>
+
+            <div class="step" data-step="2">
+                <h2>Departure City</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="radio" name="departure_city" value="Sydney" required> Sydney</label>
+                    <label class="option-card"><input type="radio" name="departure_city" value="Melbourne"> Melbourne</label>
+                    <label class="option-card"><input type="radio" name="departure_city" value="Brisbane"> Brisbane</label>
+                    <label class="option-card"><input type="radio" name="departure_city" value="Perth"> Perth</label>
+                    <label class="option-card"><input type="radio" name="departure_city" value="Adelaide"> Adelaide</label>
+                    <label class="option-card"><input type="radio" name="departure_city" value="Cairns"> Cairns</label>
+                </div>
+                <input type="text" name="departure_city_other" class="input-text" placeholder="Other city...">
+            </div>
+
+            <div class="step" data-step="3">
+                <h2>Return City</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="radio" name="return_city" value="Sydney" required> Sydney</label>
+                    <label class="option-card"><input type="radio" name="return_city" value="Melbourne"> Melbourne</label>
+                    <label class="option-card"><input type="radio" name="return_city" value="Brisbane"> Brisbane</label>
+                    <label class="option-card"><input type="radio" name="return_city" value="Perth"> Perth</label>
+                    <label class="option-card"><input type="radio" name="return_city" value="Adelaide"> Adelaide</label>
+                    <label class="option-card"><input type="radio" name="return_city" value="Cairns"> Cairns</label>
+                </div>
+                <input type="text" name="return_city_other" class="input-text" placeholder="Other city...">
+            </div>
+
+            <div class="step" data-step="4a">
+                <h2>Departing Home 🛫</h2>
+                <p class="subtitle">When does your flight leave?</p>
+                <input type="date" name="date_depart_home" class="input-date" required>
+            </div>
+            <div class="step" data-step="4d">
+                <h2>Back Home 🏠</h2>
+                <p class="subtitle">When do you land back home?</p>
+                <input type="date" name="date_arrive_home" class="input-date" required>
+            </div>
+
+            <div class="step" data-step="5" id="regions-step">
+                <h2>Select Destinations</h2>
+                <p class="subtitle">Which prefectures do you want to visit?</p>
+                <div id="prefectures-container" class="image-grid" style="grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));">
+                    </div>
+            </div>
+
+            <div id="dynamic-highlights-container"></div>
+
+            <div class="step" data-step="6">
+                <h2>Primary Interests</h2>
+                <div class="image-grid highlight-grid">
+                    <label class="image-card highlight-card">
+                        <input type="checkbox" name="activities" value="Food">
+                        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=300&q=80" alt="Sushi">
+                        <span>Culinary</span>
+                        <div class="check-icon"><i data-feather="check"></i></div>
+                    </label>
+                    <label class="image-card highlight-card">
+                        <input type="checkbox" name="activities" value="Shrines/Temples">
+                        <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=300&q=80" alt="Temple">
+                        <span>History</span>
+                        <div class="check-icon"><i data-feather="check"></i></div>
+                    </label>
+                    <label class="image-card highlight-card">
+                        <input type="checkbox" name="activities" value="Nature">
+                        <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=300&q=80" alt="Nature">
+                        <span>Nature</span>
+                        <div class="check-icon"><i data-feather="check"></i></div>
+                    </label>
+                    <label class="image-card highlight-card">
+                        <input type="checkbox" name="activities" value="Art/Museums">
+                        <img src="https://images.unsplash.com/photo-1545989253-02cc26577f88?auto=format&fit=crop&w=300&q=80" alt="Art">
+                        <span>Art & Design</span>
+                        <div class="check-icon"><i data-feather="check"></i></div>
+                    </label>
+                    <label class="image-card highlight-card">
+                        <input type="checkbox" name="activities" value="Onsen">
+                        <img src="https://images.unsplash.com/photo-1563829035222-261559869275?auto=format&fit=crop&w=300&q=80" alt="Onsen">
+                        <span>Onsen (Spa)</span>
+                        <div class="check-icon"><i data-feather="check"></i></div>
+                    </label>
+                    <label class="image-card highlight-card">
+                        <input type="checkbox" name="activities" value="Anime/Gaming">
+                        <img src="https://images.unsplash.com/photo-1616047006789-b7af5afb8c2e?auto=format&fit=crop&w=300&q=80" alt="Anime">
+                        <span>Pop Culture</span>
+                        <div class="check-icon"><i data-feather="check"></i></div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="step" data-step="7">
+                <h2>Estimated Budget</h2>
+                <div class="options-list">
+                    <label class="option-radio"><input type="radio" name="budget" value="Under 1000"> Under $1,000</label>
+                    <label class="option-radio"><input type="radio" name="budget" value="1000-2000"> $1,000 - $2,000</label>
+                    <label class="option-radio"><input type="radio" name="budget" value="2000-3000"> $2,000 - $3,000</label>
+                    <label class="option-radio"><input type="radio" name="budget" value="3000-4000"> $3,000 - $4,000</label>
+                    <label class="option-radio"><input type="radio" name="budget" value="Over 4000"> Over $4,000 (Luxury)</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="8">
+                <h2>Travel Companions</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="radio" name="companions" value="Solo" required> Solo</label>
+                    <label class="option-card"><input type="radio" name="companions" value="Couple"> Couple</label>
+                    <label class="option-card"><input type="radio" name="companions" value="Friends"> Friends</label>
+                    <label class="option-card"><input type="radio" name="companions" value="Family with children"> Family (with Kids)</label>
+                    <label class="option-card"><input type="radio" name="companions" value="Family adults"> Family (Adults only)</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="8-details">
+                <h2>Companion Details</h2>
+                <p class="subtitle">Please list the names and ages of your group.</p>
+
+                <div id="adults-input-container">
+                    <label style="display:block; margin-top:15px; font-weight:600;">Adult Companions (Name & Age)</label>
+                    <textarea name="companion_details" class="input-textarea" placeholder="e.g., Sarah (28), Mike (30)"></textarea>
+                </div>
+
+                <div id="children-input-container" style="display: none;">
+                    <label style="display:block; margin-top:25px; font-weight:600;">Children (Name & Age)</label>
+                    <textarea name="child_details" class="input-textarea" placeholder="e.g., Tom (5), Jerry (8)"></textarea>
+                </div>
+            </div>
+
+            <div class="step" data-step="9">
+                <h2>Accommodation Style</h2>
+                <div class="options-list">
+                    <label class="option-radio"><input type="radio" name="accommodation" value="Hostel"> Hostel / Guesthouse</label>
+                    <label class="option-radio"><input type="radio" name="accommodation" value="Capsule"> Capsule Hotel Experience</label>
+                    <label class="option-radio"><input type="radio" name="accommodation" value="Budget Hotel"> Budget Business Hotel</label>
+                    <label class="option-radio"><input type="radio" name="accommodation" value="Mid-range Hotel"> Mid-range / Boutique</label>
+                    <label class="option-radio"><input type="radio" name="accommodation" value="Ryokan"> Traditional Ryokan</label>
+                    <label class="option-radio"><input type="radio" name="accommodation" value="Luxury"> Luxury / 5-Star</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="10">
+                <h2>Preferred Transport</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="checkbox" name="transport" value="Shinkansen"> 🚅 Shinkansen</label>
+                    <label class="option-card"><input type="checkbox" name="transport" value="Flight"> ✈️ Domestic Flight</label>
+                    <label class="option-card"><input type="checkbox" name="transport" value="Bus"> 🚌 Highway Bus</label>
+                    <label class="option-card"><input type="checkbox" name="transport" value="JR Pass"> 🎫 JR Pass</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="11">
+                <h2>Connectivity</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="radio" name="sim" value="eSIM"> eSIM</label>
+                    <label class="option-card"><input type="radio" name="sim" value="Physical SIM"> Physical SIM</label>
+                    <label class="option-card"><input type="radio" name="sim" value="Pocket Wifi"> Pocket Wi-Fi</label>
+                    <label class="option-card"><input type="radio" name="sim" value="Recommend Me"> Recommendation</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="12">
+                <h2>Travel Insurance</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="radio" name="insurance" value="Yes"> Yes, I have it</label>
+                    <label class="option-card"><input type="radio" name="insurance" value="No"> No</label>
+                    <label class="option-card"><input type="radio" name="insurance" value="Not Sure"> Not Sure</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="13">
+                <h2>Payment Preferences</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="checkbox" name="payment" value="Card"> Credit/Debit Card</label>
+                    <label class="option-card"><input type="checkbox" name="payment" value="Cash"> Cash (Yen)</label>
+                    <label class="option-card"><input type="checkbox" name="payment" value="Mobile"> Apple/Google Pay</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="14">
+                <h2>Suica / PASMO</h2>
+                <div class="options-grid">
+                    <label class="option-card"><input type="radio" name="ic_card" value="Yes"> Yes</label>
+                    <label class="option-card"><input type="radio" name="ic_card" value="No"> No</label>
+                    <label class="option-card"><input type="radio" name="ic_card" value="Not Sure"> Explain this</label>
+                </div>
+            </div>
+
+            <div class="step" data-step="16">
+                <h2>Contact Information</h2>
+                <p class="subtitle">We will send your plan here.</p>
+                <input type="email" name="email" class="input-text" placeholder="you@example.com" required>
+            </div>
+
+            <div class="step" data-step="17">
+                <h2>Final Notes</h2>
+                <p class="subtitle">Dietary restrictions, allergies, or specific requests.</p>
+                <textarea name="notes" class="input-textarea" placeholder="Type here..."></textarea>
+            </div>
+
+            <div class="nav-buttons" id="navBtns" style="display: none;">
+                <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevStep()">Back</button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next Step</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Submit Request</button>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-container">
+            <div class="success-content">
+                <h1>Request Received!</h1>
+                <p>Thank you for choosing Locory Japan.</p>
+                <p>We are reviewing your details and will begin crafting your custom itinerary shortly.</p>
+                <br>
+                <a href="#" onclick="location.reload()" class="btn btn-secondary">Start New Plan</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- DATA: 47 PREFECTURES ---
+        const japanData = {
+            "Hokkaido & Tohoku": [
+                { name: "Hokkaido", img: "https://loremflickr.com/320/240/hokkaido,japan", highlights: ["Sapporo", "Otaru", "Niseko (Ski)", "Furano (Flowers)", "Hakodate", "Noboribetsu Onsen"] },
+                { name: "Aomori", img: "https://loremflickr.com/320/240/aomori,japan", highlights: ["Nebuta Museum", "Hirosaki Castle", "Oirase Stream", "Towada Art Center"] },
+                { name: "Iwate", img: "https://loremflickr.com/320/240/iwate,japan", highlights: ["Chuson-ji Temple", "Geibikei Gorge", "Morioka City"] },
+                { name: "Miyagi", img: "https://loremflickr.com/320/240/miyagi,japan", highlights: ["Sendai City", "Matsushima Bay", "Zao Fox Village"] },
+                { name: "Akita", img: "https://loremflickr.com/320/240/akita,japan", highlights: ["Akita Dog Museum", "Nyuto Onsen", "Kakunodate Samurai District"] },
+                { name: "Yamagata", img: "https://loremflickr.com/320/240/yamagata,japan", highlights: ["Ginzan Onsen", "Yamadera Temple", "Zao Snow Monsters"] },
+                { name: "Fukushima", img: "https://loremflickr.com/320/240/fukushima,japan", highlights: ["Ouchi-juku", "Aizu-Wakamatsu", "Urabandai"] }
+            ],
+            "Kanto": [
+                { name: "Tokyo", img: "https://loremflickr.com/320/240/tokyo,japan", highlights: ["Shibuya Crossing", "Asakusa/Sensoji", "TeamLab", "Tokyo Disney", "Akihabara", "Shinjuku", "Harajuku", "Tsukiji Market"] },
+                { name: "Kanagawa", img: "https://loremflickr.com/320/240/kanagawa,japan", highlights: ["Hakone (Onsen/Fuji View)", "Yokohama Chinatown", "Kamakura (Big Buddha)", "Enoshima"] },
+                { name: "Saitama", img: "https://loremflickr.com/320/240/saitama,japan", highlights: ["Kawagoe (Little Edo)", "Chichibu", "Bonsai Village"] },
+                { name: "Chiba", img: "https://loremflickr.com/320/240/chiba,japan", highlights: ["Tokyo Disney Resort", "Naritasan Temple", "Boso Peninsula"] },
+                { name: "Ibaraki", img: "https://loremflickr.com/320/240/ibaraki,japan", highlights: ["Hitachi Seaside Park", "Kairakuen Garden", "Fukuroda Falls"] },
+                { name: "Tochigi", img: "https://loremflickr.com/320/240/tochigi,japan", highlights: ["Nikko Tosho-gu", "Kegon Falls", "Ashikaga Flower Park"] },
+                { name: "Gunma", img: "https://loremflickr.com/320/240/gunma,japan", highlights: ["Kusatsu Onsen", "Ikaho Onsen", "Mount Haruna"] }
+            ],
+            "Chubu": [
+                { name: "Yamanashi", img: "https://loremflickr.com/320/240/yamanashi,japan", highlights: ["Mt. Fuji 5 Lakes", "Chureito Pagoda", "Fuji-Q Highland"] },
+                { name: "Nagano", img: "https://loremflickr.com/320/240/nagano,japan", highlights: ["Snow Monkeys", "Matsumoto Castle", "Hakuba (Ski)", "Kamikochi"] },
+                { name: "Niigata", img: "https://loremflickr.com/320/240/niigata,japan", highlights: ["Gala Yuzawa (Ski)", "Sado Island", "Rice Terraces"] },
+                { name: "Toyama", img: "https://loremflickr.com/320/240/toyama,japan", highlights: ["Tateyama Alpine Route", "Gokayama", "Kurobe Dam"] },
+                { name: "Ishikawa", img: "https://loremflickr.com/320/240/ishikawa,japan", highlights: ["Kanazawa City", "Kenrokuen Garden", "21st Century Museum"] },
+                { name: "Fukui", img: "https://loremflickr.com/320/240/fukui,japan", highlights: ["Dinosaur Museum", "Tojinbo Cliffs", "Eiheiji Temple"] },
+                { name: "Gifu", img: "https://loremflickr.com/320/240/gifu,japan", highlights: ["Shirakawa-go", "Takayama Old Town", "Gero Onsen"] },
+                { name: "Shizuoka", img: "https://loremflickr.com/320/240/shizuoka,japan", highlights: ["Mt. Fuji (South)", "Izu Peninsula", "Atami", "Green Tea Farms"] },
+                { name: "Aichi", img: "https://loremflickr.com/320/240/aichi,japan", highlights: ["Nagoya Castle", "Ghibli Park", "Inuyama"] }
+            ],
+            "Kansai": [
+                { name: "Kyoto", img: "https://loremflickr.com/320/240/kyoto,japan", highlights: ["Fushimi Inari", "Kiyomizu-dera", "Arashiyama Bamboo", "Gion (Geisha)", "Kinkakuji", "Philosopher's Path"] },
+                { name: "Osaka", img: "https://loremflickr.com/320/240/osaka,japan", highlights: ["Dotonbori", "Universal Studios Japan", "Osaka Castle", "Shinsekai", "Kuromon Market"] },
+                { name: "Nara", img: "https://loremflickr.com/320/240/nara,japan", highlights: ["Nara Deer Park", "Todaiji (Big Buddha)", "Mt. Wakakusa"] },
+                { name: "Hyogo", img: "https://loremflickr.com/320/240/hyogo,japan", highlights: ["Himeji Castle", "Kobe Harborland", "Kobe Beef Dining", "Arima Onsen"] },
+                { name: "Mie", img: "https://loremflickr.com/320/240/mie,japan", highlights: ["Ise Jingu", "Kumano Kodo (Part)", "Nabana no Sato"] },
+                { name: "Shiga", img: "https://loremflickr.com/320/240/shiga,japan", highlights: ["Lake Biwa", "Hikone Castle", "Omi Hachiman"] },
+                { name: "Wakayama", img: "https://loremflickr.com/320/240/wakayama,japan", highlights: ["Koyasan (Monastery)", "Nachi Falls", "Kumano Kodo", "Shirahama Beach"] }
+            ],
+            "Chugoku & Shikoku": [
+                { name: "Hiroshima", img: "https://loremflickr.com/320/240/hiroshima,japan", highlights: ["Peace Memorial Park", "Miyajima Island", "Okonomiyaki Village"] },
+                { name: "Okayama", img: "https://loremflickr.com/320/240/okayama,japan", highlights: ["Korakuen Garden", "Kurashiki Bikan District", "Okayama Castle"] },
+                { name: "Tottori", img: "https://loremflickr.com/320/240/tottori,japan", highlights: ["Tottori Sand Dunes", "Conan Town", "Mt. Daisen"] },
+                { name: "Shimane", img: "https://loremflickr.com/320/240/shimane,japan", highlights: ["Izumo Taisha", "Matsue Castle", "Adachi Museum of Art"] },
+                { name: "Yamaguchi", img: "https://loremflickr.com/320/240/yamaguchi,japan", highlights: ["Kintaikyo Bridge", "Akiyoshido Cave", "Motonosumi Shrine"] },
+                { name: "Kagawa", img: "https://loremflickr.com/320/240/kagawa,japan", highlights: ["Naoshima (Art Island)", "Ritsurin Garden", "Udon Noodle Tour"] },
+                { name: "Tokushima", img: "https://loremflickr.com/320/240/tokushima,japan", highlights: ["Iya Valley", "Naruto Whirlpools", "Awa Odori"] },
+                { name: "Ehime", img: "https://loremflickr.com/320/240/ehime,japan", highlights: ["Dogo Onsen", "Matsuyama Castle", "Shimanami Kaido"] },
+                { name: "Kochi", img: "https://loremflickr.com/320/240/kochi,japan", highlights: ["Kochi Castle", "Katsurahama Beach", "Shimanto River"] }
+            ],
+            "Kyushu & Okinawa": [
+                { name: "Fukuoka", img: "https://loremflickr.com/320/240/fukuoka,japan", highlights: ["Yatai Stalls", "Dazaifu Tenmangu", "Canal City"] },
+                { name: "Saga", img: "https://loremflickr.com/320/240/saga,japan", highlights: ["Arita Ceramics", "Yoshinogari Park", "Yutoku Inari Shrine"] },
+                { name: "Nagasaki", img: "https://loremflickr.com/320/240/nagasaki,japan", highlights: ["Peace Park", "Gunkanjima", "Glover Garden"] },
+                { name: "Kumamoto", img: "https://loremflickr.com/320/240/kumamoto,japan", highlights: ["Kumamoto Castle", "Mt. Aso", "Kurokawa Onsen"] },
+                { name: "Oita", img: "https://loremflickr.com/320/240/oita,japan", highlights: ["Beppu Hells", "Yufuin Onsen", "Kokonoe Suspension Bridge"] },
+                { name: "Miyazaki", img: "https://loremflickr.com/320/240/miyazaki,japan", highlights: ["Takachiho Gorge", "Aoshima", "Sun Messe Nichinan"] },
+                { name: "Kagoshima", img: "https://loremflickr.com/320/240/kagoshima,japan", highlights: ["Sakurajima Volcano", "Sengan-en Garden", "Yakushima Island"] },
+                { name: "Okinawa", img: "https://loremflickr.com/320/240/okinawa,japan", highlights: ["Churaumi Aquarium", "Naha Kokusai St", "Beaches/Snorkeling", "Ishigaki Island"] }
+            ]
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Initialize EmailJS
+            emailjs.init("Vmg-57jJDsDIARksU"); 
+            feather.replace();
+
+            const form = document.getElementById("tripForm");
+            const progressBar = document.getElementById("progressBar");
+            const progressText = document.getElementById("progressText");
+            const progressContainer = document.getElementById("progressContainer");
+            const nextBtn = document.getElementById("nextBtn");
+            const prevBtn = document.getElementById("prevBtn");
+            const submitBtn = document.getElementById("submitBtn");
+            const navBtns = document.getElementById("navBtns");
+            const container47 = document.getElementById("prefectures-container");
+            const dynamicContainer = document.getElementById("dynamic-highlights-container");
+
+            let currentStepIndex = 0;
+
+            // --- RENDER 47 PREFECTURES ---
+            function renderPrefectures() {
+                let html = "";
+                for (const region in japanData) {
+                    html += `<h3 class="region-header">${region}</h3>`;
+                    japanData[region].forEach(pref => {
+                        html += `
+                            <label class="image-card">
+                                <input type="checkbox" name="regions" value="${pref.name}" data-region="${region}">
+                                <img src="${pref.img}" alt="${pref.name}">
+                                <span>${pref.name}</span>
+                                <div class="check-icon"><i data-feather="check"></i></div>
+                            </label>
+                        `;
+                    });
+                }
+                container47.innerHTML = html;
+                feather.replace();
+            }
+            renderPrefectures();
+
+            // --- GENERATE DYNAMIC HIGHLIGHT STEPS ---
+            function generateHighlightSteps() {
+                dynamicContainer.innerHTML = ""; // Clear old
+                const selectedRegions = Array.from(document.querySelectorAll('input[name="regions"]:checked'));
+
+                if (selectedRegions.length === 0) return;
+
+                selectedRegions.forEach(checkbox => {
+                    const prefName = checkbox.value;
+                    const regionName = checkbox.getAttribute("data-region");
+                    const prefData = japanData[regionName].find(p => p.name === prefName);
+
+                    if (prefData && prefData.highlights) {
+                        const stepDiv = document.createElement("div");
+                        stepDiv.className = "step dynamic-step";
+                        
+                        let highlightsHtml = "";
+                        prefData.highlights.forEach(h => {
+                            highlightsHtml += `
+                                <label class="image-card highlight-card">
+                                    <input type="checkbox" name="${prefName}_highlights" value="${h}">
+                                    <img src="https://loremflickr.com/320/240/japan,${h.split(' ')[0]}" alt="${h}">
+                                    <span>${h}</span>
+                                    <div class="check-icon"><i data-feather="check"></i></div>
+                                </label>
+                            `;
+                        });
+
+                        stepDiv.innerHTML = `
+                            <h2>${prefName} Highlights</h2>
+                            <p class="subtitle">Select must-dos in ${prefName}</p>
+                            <div class="image-grid highlight-grid">
+                                ${highlightsHtml}
+                            </div>
+                        `;
+                        dynamicContainer.appendChild(stepDiv);
+                    }
+                });
+                
+                feather.replace();
+                refreshStepsArray();
+            }
+
+            // --- NAVIGATION LOGIC ---
+            let steps = Array.from(document.querySelectorAll(".step"));
+
+            function refreshStepsArray() {
+                steps = Array.from(document.querySelectorAll(".step"));
+            }
+
+            // Logic to skip Companion Details if Solo
+            const shouldSkipStep = (index) => {
+                const step = steps[index];
+                if (step.getAttribute("data-step") === "8-details") {
+                     const companionType = document.querySelector('input[name="companions"]:checked');
+                     if (companionType && companionType.value === "Solo") return true;
+                }
+                return false;
+            };
+
+            // Logic to toggle Children fields in Step 8-Details
+            function handleStepEntry(index) {
+                const step = steps[index];
+                if (step.getAttribute("data-step") === "8-details") {
+                    const companionType = document.querySelector('input[name="companions"]:checked');
+                    const childContainer = document.getElementById("children-input-container");
+                    
+                    if (companionType && companionType.value === "Family with children") {
+                        childContainer.style.display = "block";
+                    } else {
+                        childContainer.style.display = "none";
+                        // clear values if hidden? Optional.
+                    }
+                }
+            }
+
+            function updateUI() {
+                steps.forEach((step, index) => {
+                    step.classList.toggle("active", index === currentStepIndex);
+                });
+
+                if (currentStepIndex === 0) {
+                    progressContainer.style.display = "none";
+                    navBtns.style.display = "none";
+                } else {
+                    progressContainer.style.display = "block";
+                    navBtns.style.display = "flex";
+                }
+
+                const percentage = Math.min(((currentStepIndex) / (steps.length - 1)) * 100, 100);
+                progressBar.style.setProperty("--progress", `${percentage}%`);
+                progressText.innerText = `Step ${currentStepIndex} of ${steps.length - 1}`;
+
+                if (currentStepIndex === steps.length - 1) {
+                    nextBtn.style.display = "none";
+                    submitBtn.style.display = "block";
+                } else {
+                    nextBtn.style.display = "block";
+                    submitBtn.style.display = "none";
+                }
+                prevBtn.style.visibility = currentStepIndex <= 1 ? "hidden" : "visible";
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Run specific logic for entering this step
+                handleStepEntry(currentStepIndex);
+            }
+
+            function validateStep() {
+                const currentStepEl = steps[currentStepIndex];
+                const inputs = currentStepEl.querySelectorAll("input, textarea, select");
+                if (inputs.length === 0) return true;
+
+                // Validate required fields that are VISIBLE
+                const requiredInputs = Array.from(inputs).filter(i => i.hasAttribute('required') && i.offsetParent !== null);
+                let valid = true;
+                requiredInputs.forEach(i => {
+                    if (i.type === "radio") {
+                        const group = currentStepEl.querySelectorAll(`input[name="${i.name}"]:checked`);
+                        if (group.length === 0) valid = false;
+                    } else {
+                        if (i.value.trim() === "") valid = false;
+                    }
+                });
+
+                if (!valid) {
+                    alert("Please complete the required fields.");
+                    return false;
+                }
+                return true;
+            }
+
+            window.nextStep = () => {
+                if (currentStepIndex > 0 && !validateStep()) return;
+
+                // If leaving Region Step, generate highlights
+                if (steps[currentStepIndex].getAttribute("data-step") === "5") {
+                    generateHighlightSteps();
+                }
+
+                let nextIndex = currentStepIndex + 1;
+                while (nextIndex < steps.length && shouldSkipStep(nextIndex)) {
+                    nextIndex++;
+                }
+                if (nextIndex < steps.length) {
+                    currentStepIndex = nextIndex;
+                    updateUI();
+                }
+            };
+
+            window.prevStep = () => {
+                let prevIndex = currentStepIndex - 1;
+                while (prevIndex > 0 && shouldSkipStep(prevIndex)) {
+                    prevIndex--;
+                }
+                if (prevIndex >= 0) {
+                    currentStepIndex = prevIndex;
+                    updateUI();
+                }
+            };
+
+            function prepareEmailData() {
+                const summaryField = document.getElementById("selected_spots_summary");
+                let summary = "";
+
+                // Get regions
+                const regions = Array.from(document.querySelectorAll('input[name="regions"]:checked'));
+                if (regions.length > 0) {
+                    summary += "--- SELECTED REGIONS ---\n";
+                    regions.forEach(r => {
+                        summary += `• ${r.value}\n`;
+                        const highlights = Array.from(document.querySelectorAll(`input[name="${r.value}_highlights"]:checked`));
+                        if (highlights.length > 0) {
+                            highlights.forEach(h => summary += `   - ${h.value}\n`);
+                        } else {
+                            summary += `   (No specific highlights selected)\n`;
+                        }
+                    });
+                }
+                
+                const interests = Array.from(document.querySelectorAll('input[name="activities"]:checked'));
+                if (interests.length > 0) {
+                    summary += "\n--- GENERAL INTERESTS ---\n";
+                    interests.forEach(i => summary += `• ${i.value}\n`);
+                }
+
+                summaryField.value = summary;
+            }
+
+            form.addEventListener("submit", function(event) {
+                event.preventDefault();
+                prepareEmailData(); 
+                
+                submitBtn.innerText = "Sending...";
+                submitBtn.disabled = true;
+                this.contact_number.value = Math.random() * 100000 | 0;
+
+                emailjs.sendForm('service_if96cwi', 'Locory_newrequest_temp', this)
+                    .then(function() {
+                        form.style.display = "none";
+                        document.getElementById("successMessage").style.display = "block";
+                        progressContainer.style.display = "none";
+                    }, function(error) {
+                        alert("Failed to send. Please try again.");
+                        submitBtn.innerText = "Submit Request";
+                        submitBtn.disabled = false;
+                    });
+            });
+
+            updateUI();
+        });
+    </script>
+</body>
+</html>

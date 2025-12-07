@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More About {CITY_NAME}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN SYSTEM (Matches Itinerary Theme) --- */
+        :root {
+            --primary: #FFB7B2; /* Soft Pink */
+            --primary-dim: #fff0f0;
+            --secondary: #A2E1DB; /* Pale Teal */
+            --secondary-dim: #f0fffd;
+            --accent: #FFDAC1; /* Cream/Peach */
+            --text: #2D3436;
+            --text-light: #636e72;
+            --bg: #FDFBF7; /* Warm Off-White */
+            --white: #FFFFFF;
+            --radius: 16px;
+            --shadow: 0 8px 24px rgba(0,0,0,0.06);
+            --font-head: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding-bottom: 100px;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-head); color: var(--text); }
+        
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .subtitle { color: var(--text-light); font-size: 1.1rem; }
+
+        /* --- ANIMATIONS --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- LAYOUT BLOCKS --- */
+        .area-block {
+            margin-bottom: 80px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border-top: 8px solid var(--secondary);
+        }
+
+        .area-header {
+            padding: 30px 30px 0 30px;
+            margin-bottom: 20px;
+        }
+        
+        .area-title {
+            font-size: 2rem;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+        .area-title::after {
+            content: '';
+            position: absolute;
+            bottom: 5px; left: 0; width: 100%; height: 8px;
+            background: var(--accent);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .section-padding { padding: 0 30px 40px 30px; }
+
+        .subsection-title {
+            font-size: 1.4rem;
+            margin: 40px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-weight: 700;
+        }
+        .icon-box {
+            background: var(--primary-dim);
+            color: var(--primary);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* --- CARD GRID SYSTEM --- */
+        .grid {
+            display: grid;
+            gap: 25px;
+            /* Default Mobile (1 col) handled by block display or media query override */
+            grid-template-columns: 1fr; 
+        }
+
+        /* Tablet (2 cols) */
+        @media (min-width: 600px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Desktop (3 cols) */
+        @media (min-width: 1024px) {
+            .grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* --- CARD COMPONENT --- */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: var(--font-head);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .card-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+        }
+        .card-link:hover { text-decoration: underline; }
+
+        /* --- CATEGORY BADGE --- */
+        .sub-category-header {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 30px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* --- CITY WIDE SECTION --- */
+        .city-wide-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+        .city-wide-section h2 { font-size: 2rem; margin-bottom: 40px; }
+
+        /* --- BACK BUTTON --- */
+        .btn-container { text-align: center; margin-top: 60px; }
+        .btn-back {
+            background: var(--secondary);
+            color: #fff; /* Dark text for contrast on pastel */
+            color: #004d40; 
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(162, 225, 219, 0.6);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-back:hover {
+            transform: scale(1.05);
+            background: #80cbc4;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="fade-in">
+        <h1>More About {CITY_NAME} 🇯🇵</h1>
+        <p class="subtitle">A curated guide to the best spots, eats, and shops.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="area-block fade-in">
+            <div class="area-header">
+                <h2 class="area-title">{AREA 1: Shinjuku} Area</h2>
+            </div>
+
+            <div class="section-padding">
+                
+                <h3 class="subsection-title"><div class="icon-box">⭐</div> Sightseeing Spots</h3>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Sightseeing+1" alt="Spot" class="card-img">
+                        <div class="card-content">
+                            <h4 class="card-title">{Sightseeing Spot 1}</h4>
+                            <p class="card-desc">Famous for its panoramic views and vibrant neon lights at night.</p>
+                            <a href="#" class="card-link">View Details →</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Sightseeing+2" alt="Spot" class="card-img">
+                        <div class="card-content">
+                            <h4 class="card-title">{Sightseeing Spot 2}</h4>
+                            <p class="card-desc">A peaceful park in the middle of the city, perfect for a morning walk.</p>
+                            <a href="#" class="card-link">View Details →</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Sightseeing+3" alt="Spot" class="card-img">
+                        <div class="card-content">
+                            <h4 class="card-title">{Sightseeing Spot 3}</h4>
+                            <p class="card-desc">Historic shrine nestled between skyscrapers.</p>
+                            <a href="#" class="card-link">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title"><div class="icon-box">🍜</div> Food & Beverages</h3>
+
+                <div class="sub-category-header">Soul Food</div>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Ramen" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Soul Food 1}</h4><p class="card-desc">Classic Ramen shop.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Udon" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Soul Food 2}</h4><p class="card-desc">Handmade Udon noodles.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Katsu" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Soul Food 3}</h4><p class="card-desc">Crispy Tonkatsu pork.</p></div>
+                    </div>
+                </div>
+
+                <div class="sub-category-header">Breakfast</div>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Toast" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Breakfast Spot 1}</h4><p class="card-desc">Fluffy toast set.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Rice" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Breakfast Spot 2}</h4><p class="card-desc">Traditional fish & rice.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Bakery" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Breakfast Spot 3}</h4><p class="card-desc">Fresh melon pan.</p></div>
+                    </div>
+                </div>
+
+                <div class="sub-category-header">Coffee</div>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Latte" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Cafe 1}</h4><p class="card-desc">3D Latte Art.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Drip" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Cafe 2}</h4><p class="card-desc">Pour-over specialist.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Retro" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Cafe 3}</h4><p class="card-desc">Retro 'Kissaten' vibe.</p></div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title"><div class="icon-box">🛍</div> Shopping</h3>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Dept+Store" class="card-img">
+                        <div class="card-content">
+                            <h4 class="card-title">{Department Store}</h4>
+                            <p class="card-desc">High-end fashion and a massive basement food hall.</p>
+                            <a href="#" class="card-link">Map →</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Electronics" class="card-img">
+                        <div class="card-content">
+                            <h4 class="card-title">{Electronics Store}</h4>
+                            <p class="card-desc">Cameras, gadgets, and unique tech souvenirs.</p>
+                            <a href="#" class="card-link">Map →</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Discount" class="card-img">
+                        <div class="card-content">
+                            <h4 class="card-title">{Discount Store}</h4>
+                            <p class="card-desc">Tax-free shopping for snacks and cosmetics.</p>
+                            <a href="#" class="card-link">Map →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="city-wide-section fade-in">
+            <h2>🎁 Things to Buy in {CITY_NAME}</h2>
+            <div class="grid">
+                <div class="card" style="border-top: 4px solid var(--primary);">
+                    <img src="https://via.placeholder.com/300x180?text=Snacks" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">Local Snacks</h4>
+                        <p class="card-desc">Recommended: {Snack 1}, {Snack 2}, and seasonal KitKats.</p>
+                    </div>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--secondary);">
+                    <img src="https://via.placeholder.com/300x180?text=Souvenirs" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">Souvenirs</h4>
+                        <p class="card-desc">Recommended: Traditional fans, charms (Omamori), and ceramics.</p>
+                    </div>
+                </div>
+                <div class="card" style="border-top: 4px solid var(--accent);">
+                    <img src="https://via.placeholder.com/300x180?text=Fashion" class="card-img">
+                    <div class="card-content">
+                        <h4 class="card-title">Fashion Items</h4>
+                        <p class="card-desc">Recommended: Streetwear, vintage denim, and unique socks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="area-block fade-in">
+            <div class="area-header">
+                <h2 class="area-title">{AREA 2: Shibuya} Area</h2>
+            </div>
+
+            <div class="section-padding">
+                <h3 class="subsection-title"><div class="icon-box">⭐</div> Sightseeing Spots</h3>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Spot+A" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Spot A}</h4><p class="card-desc">The world's busiest crossing.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Spot+B" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Spot B}</h4><p class="card-desc">Shopping complex with a rooftop park.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Spot+C" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Spot C}</h4><p class="card-desc">Statue of the loyal dog.</p></div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title"><div class="icon-box">🍴</div> Food & Beverages</h3>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Sushi" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Sushi Place}</h4><p class="card-desc">Conveyor belt sushi.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Izakaya" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Izakaya}</h4><p class="card-desc">Japanese gastropub.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Cafe" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Trending Cafe}</h4><p class="card-desc">Fluffy pancakes.</p></div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title"><div class="icon-box">🛍</div> Shopping</h3>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Fashion+Mall" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Fashion Mall}</h4><p class="card-desc">Trendsetting youth fashion.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Records" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Record Store}</h4><p class="card-desc">Huge selection of vinyl.</p></div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x180?text=Lifestyle" class="card-img">
+                        <div class="card-content"><h4 class="card-title">{Lifestyle Shop}</h4><p class="card-desc">Minimalist home goods.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="btn-container fade-in">
+            <a href="Itinerarywithreserve.html" class="btn-back">Back to Your Itinerary</a>
+        </div>
+
+    </main>
+
+    <script>
+        // Simple Fade In Animation on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
